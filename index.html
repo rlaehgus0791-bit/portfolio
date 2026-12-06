@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김도현 | 포트폴리오</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{
+  --bg:#f9f6f0;
+  --ink:#1f1d1a;      /* 진한 글씨 → Light(300) */
+  --mute:#8a867f;     /* 연한 글씨 → ExtraLight(200) */
+  --line:#a9a59e;
+  --w-dark:300;
+  --w-light:200;
+}
+@media (prefers-color-scheme: dark){
+  /* 피그마 디자인 유지를 위해 다크모드 별도 색상은 적용하지 않음 */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-weight:var(--w-dark);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.page{max-width:860px;margin:0 auto;position:relative}
+
+/* 내비게이션 */
+.nav{position:sticky;top:0;z-index:10;display:flex;justify-content:flex-end;background:var(--bg);padding-left:50%}
+.nav ul{list-style:none;display:flex;justify-content:space-around;flex:1;border-bottom:1px solid var(--line);padding:6px 0 4px}
+.nav a{font-size:15px;font-weight:var(--w-dark);padding:4px 10px;transition:opacity .2s}
+.nav a:hover{opacity:.55}
+
+section[id],header[id]{scroll-margin-top:44px}
+
+/* 프로필 */
+.profile{
+  margin-top:44px;width:78%;min-height:268px;
+  border:1px solid var(--ink);border-left:0;
+  border-radius:0 70px 70px 0;
+  display:flex;align-items:center;gap:44px;padding:0 24px;
+}
+.profile img{width:150px;height:200px;object-fit:cover;border:1px solid var(--ink);flex:none;display:block}
+.profile h1{font-size:40px;font-weight:var(--w-dark);line-height:1.2;letter-spacing:.02em}
+.profile .en{font-size:20px;font-weight:var(--w-dark);margin-top:6px}
+.profile .dept{font-size:17px;font-weight:var(--w-light);color:var(--mute);margin-top:8px}
+
+/* 섹션 공통 */
+.label{font-size:12px;font-weight:var(--w-light);color:var(--mute);padding:0 6px;margin-top:52px;height:26px;display:flex;align-items:flex-end;margin-bottom:12px}
+.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;text-align:center;min-height:68px;font-size:17px;font-weight:var(--w-dark)}
+.row3 > *{padding:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:17px;font-weight:var(--w-dark);padding:8px 0;min-height:68px;align-items:center}
+.row2 p{padding:4px 8px}
+.row2 .t{display:block}
+
+/* 프로젝트 설명 */
+.desc{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 16px}
+.card{border:1px solid var(--line);padding:8px 24px 14px 12px;margin-bottom:16px}
+.card:last-child{margin-bottom:0}
+.card .meta{font-size:11px;font-weight:var(--w-dark);display:flex;gap:12px;align-items:baseline;line-height:1.6;margin-left:38px}
+.card .meta time{font-weight:var(--w-light);color:var(--mute)}
+.card h3{font-size:15px;font-weight:var(--w-dark);margin:4px 0 6px 38px;line-height:1.6}
+.card dl{font-size:12.5px}
+.card .item{display:grid;grid-template-columns:38px 1fr;align-items:start}
+.card dt{font-weight:var(--w-light);color:var(--mute);padding:7px 0;line-height:1.85}
+.card dd{font-weight:var(--w-dark);padding:7px 0;line-height:1.85}
+
+/* 프로젝트 바로가기 */
+.links{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0 34px;display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;margin-top:12px}
+.link{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:var(--w-dark)}
+.link img{width:180px;height:200px;object-fit:cover;display:block;box-shadow:0 3px 7px rgba(0,0,0,.28);border:1px solid #7a766f;transition:transform .25s}
+.link:hover img{transform:translateY(-3px)}
+.link:hover span{text-decoration:underline;text-underline-offset:3px}
+
+/* 연락처 */
+.contact{border-top:1px solid var(--line);border-bottom:1px solid var(--line);height:60px;display:flex;justify-content:space-around;align-items:center;font-size:10px;margin-bottom:40px;padding:0 16px;gap:12px;flex-wrap:wrap}
+.contact span.k{font-weight:var(--w-light);color:var(--mute);margin-right:8px}
+.contact .v{font-weight:var(--w-dark)}
+.contact a.v{text-decoration:underline;text-underline-offset:2px}
+.contact a:hover{opacity:.6}
+
+/* 데스크톱 화면 크기 조절: 숫자를 줄이면 더 작아지고 키우면 커져요 (1 = 원래 크기) */
+@media (min-width:900px){
+  .page{zoom:.65}
+}
+
+/* 모바일 */
+@media (max-width:640px){
+  .nav{padding-left:0}
+  .nav ul{justify-content:flex-end;gap:4px;padding-right:8px}
+  .profile{width:94%;gap:20px;padding:20px 16px;border-radius:0 44px 44px 0;flex-wrap:nowrap}
+  .profile img{width:96px;height:128px}
+  .profile h1{font-size:30px}
+  .profile .en{font-size:16px}
+  .profile .dept{font-size:14px}
+  .row3{grid-template-columns:1fr;font-size:16px}
+  .row2{grid-template-columns:1fr;gap:8px}
+  .card{padding-right:14px}
+  .links{grid-template-columns:1fr;gap:30px}
+  .contact{height:auto;padding:16px;flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+
+  <nav class="nav" aria-label="주요 메뉴">
+    <ul>
+      <li><a href="#top">main</a></li>
+      <li><a href="#qualifications">자격증</a></li>
+      <li><a href="#projects">프로젝트</a></li>
+      <li><a href="#contact">연락처</a></li>
+    </ul>
+  </nav>
+
+  <header class="profile">
+    <img src="images/profile.jpg" alt="김도현 증명사진">
+    <div>
+      <h1>김도현</h1>
+      <p class="en">dohyun kim</p>
+      <p class="dept">안양대학교 통계데이터사이언스학과</p>
+    </div>
+  </header>
+
+  <section id="qualifications">
+    <h2 class="label">1. 보유 자격증</h2>
+    <div class="band row3">
+      <p>ADsP - 데이터 분석 준전문가</p>
+      <p>SQLD - SQL 개발자</p>
+      <p>사회조사분석사2급</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="label">2. 데이터 분석 프로젝트</h2>
+    <div class="band row3">
+      <p>안양시 아파트 실거래가 예측</p>
+      <p>학점 영향 요인 분석</p>
+      <p>장애인 인식 영향 요인 분석</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="label">3. 분석 도구</h2>
+    <div class="band row2">
+      <p><span class="t">사용 언어</span>R, Python, SQL</p>
+      <p><span class="t">사용 도구</span>RStudio, jupyter Notebook, SPSS</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="label">4. 프로젝트 설명</h2>
+    <div class="desc">
+
+      <article class="card">
+        <p class="meta">캡스톤 디자인 <time>2026.9 - 2026.12</time></p>
+        <h3>안양시 아파트 실거래가 예측</h3>
+        <dl>
+          <div class="item"><dt>문제</dt><dd>아파트의 입지 및 지리적 특성이 매매 가격에 미치는 영향을 분석하고 실거래가 예측 모델을 구축</dd></div>
+          <div class="item"><dt>자료</dt><dd>경기데이터드림. 아파트 매매 실거래 상세 자료 현황 (안양시 661건)</dd></div>
+          <div class="item"><dt>방법</dt><dd>거래 금액(만원)을 층수, 연식, 평수, 평촌 학원가 까지의 거리, 가장 가까운 초-중-고 까지의 거리 변수를 활용하여 6가지 모델 평가 지표 확인 및 검증</dd></div>
+          <div class="item"><dt>결과</dt><dd>평수가 0.59로 가장 높은 중요도를 보였다. 또한, 사용한 모델 중 그래디언트 부스팅이 설명력 0.899로 가장 높고, RMSE가 9071.151로 가장 낮게 나왔다.</dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <p class="meta">응용 회귀분석 <time>2025.9 - 2025.12</time></p>
+        <h3>학점 영향 요인 분석</h3>
+        <dl>
+          <div class="item"><dt>문제</dt><dd>대학생의 생활 패턴 및 시간 활용이 학점에 미치는 영향을 분석하고 주된 요인을 파악</dd></div>
+          <div class="item"><dt>자료</dt><dd>직접 설문지 제작 및 배포 (안양대학교 학생 162 건)</dd></div>
+          <div class="item"><dt>방법</dt><dd>학점을 학년, 소속 단과대학, 자기계발 시간, 아르바이트 시간, 공부 시간을 변수로 상관관계 및 오차항의 가정사항 확인 후 다중 회귀분석을 통해 회귀식을 도출</dd></div>
+          <div class="item"><dt>결과</dt><dd>학점과 공부시간이 0.535로 가장 높은 양의 상관관계를 보였고, 공부 시간의 회귀계수 또한 0.191로 가장 높게 나왔다. 다른 변수가 일정할때 공부시간이 증가할수 록 학점이 높아지는 경향을 보였다.</dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <p class="meta">조사 방법론 <time>2022.3 - 2022.6</time></p>
+        <h3>장애인 인식 영향 요인 분석</h3>
+        <dl>
+          <div class="item"><dt>문제</dt><dd>장애인에 대한 사회적 인식 조사 및 효과적인 복지 정책 제안</dd></div>
+          <div class="item"><dt>자료</dt><dd>온라인, 오프라인 설문지 제작 및 배포 (안양대학교 학생 247건)</dd></div>
+          <div class="item"><dt>방법</dt><dd>안양대학교 학생들의 단과별 인식 차이을 조사하고, 주관식 의견을 수렴하여 다양한 관점에서 문제를 분석</dd></div>
+          <div class="item"><dt>결과</dt><dd>대부분의 설문 문항에서 단과대학별 장애인 인식 차이가 카이제곱 독립성 검정을 통해 0.05 미만으로 통계적으로 유의하게 나타나, 소속 단과대학에 따라 장애인에 대한 인식과 태도에 차이가 있음을 확인했다.</dd></div>
+        </dl>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2 class="label">5. 프로젝트 바로가기</h2>
+    <div class="links">
+      <!-- 연결할 페이지 파일명은 필요에 맞게 수정하세요 -->
+      <a class="link" href="apartment.html">
+        <span>안양시 아파트 실거래가 예측</span>
+        <img src="images/apartment.jpg" alt="안양시 아파트 실거래가 예측 페이지로 이동">
+      </a>
+      <a class="link" href="disability.html">
+        <span>장애인 인식 영향 요인 분석</span>
+        <img src="images/disability.jpg" alt="장애인 인식 영향 요인 분석 페이지로 이동">
+      </a>
+      <a class="link" href="grade.html">
+        <span>학점 영향 요인 분석</span>
+        <img src="images/grade.jpg" alt="학점 영향 요인 분석 페이지로 이동">
+      </a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="label">6. 연락처</h2>
+    <div class="contact">
+      <p><span class="k">전화번호</span><span class="v">010 - 0000 - 0000</span></p>
+      <p><span class="k">이메일</span><a class="v" href="mailto:rlaehgus0791@gmail.com" style="text-decoration:none">rlaehgus0791@gmail.com</a></p>
+      <p><span class="k">깃허브</span><a class="v" href="https://github.com/rlaehgus0791-bit/Apartment" target="_blank" rel="noopener">rlaehgus0791-bit/Apartment</a></p>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
