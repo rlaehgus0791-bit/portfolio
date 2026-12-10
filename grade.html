@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학점 영향 요인 분석 | 김도현</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+<nav class="nav" aria-label="메뉴"><a href="index.html">main</a></nav>
+<header class="head"><h1 class="title">학점 영향 요인 분석</h1></header>
+<section class="sec"><h2 class="label"><b>1.</b>데이터 확인</h2><div class="row"><div><div class="card"><div class="tw"><table class="tbl"><thead><tr><th class="">구분</th><th class="">변수</th><th class="">단위/자료형</th></tr></thead><tbody><tr><td class="">y</td><td class="">학점</td><td class="">연속형</td></tr><tr><td class="">x</td><td class="">이수학점</td><td class="">연속형</td></tr><tr><td class="">x</td><td class="">공부시간, 자기개발시간, 알바시간, 여가시간</td><td class="">1: 해당없음, 2: 1~3시간, 3: 4~6시간, 4: 7~10시간, 5: 11시간 이상</td></tr></tbody></table></div></div></div><div><div class="txt card"><p>시간 변수는 구간형 응답을 1~5로 코딩해 연속형처럼 분석에 사용했다.</p></div></div></div></section><section class="sec"><h2 class="label"><b>2.</b>EDA</h2><div class="grid2"><figure class="pic"><img src="images/gr_study.png" alt="주간 공부시간" style="max-width:min(100%,774px)" loading="lazy"><figcaption>주간 공부시간</figcaption></figure><figure class="pic"><img src="images/gr_dev.png" alt="자기개발시간" style="max-width:min(100%,775px)" loading="lazy"><figcaption>자기개발시간</figcaption></figure><figure class="pic"><img src="images/gr_job.png" alt="알바시간" style="max-width:min(100%,825px)" loading="lazy"><figcaption>알바시간</figcaption></figure><figure class="pic"><img src="images/gr_leisure.png" alt="여가시간" style="max-width:min(100%,774px)" loading="lazy"><figcaption>여가시간</figcaption></figure><figure class="pic"><img src="images/gr_box.png" alt="학점 상자그림" style="max-width:min(100%,514px)" loading="lazy"><figcaption>학점 상자그림</figcaption></figure><figure class="pic"><img src="images/gr_heat.png" alt="변수 간 상관 히트맵" style="max-width:min(100%,1045px)" loading="lazy"><figcaption>변수 간 상관 히트맵</figcaption></figure></div><div style="margin-top:14px"><div class="txt res">학점과 공부시간이 <b>0.54</b>로 양의 상관관계를 보임</div></div></section><section class="sec"><h2 class="label"><b>3.</b>회귀분석</h2><div class="row"><div><figure class="pic"><img src="images/gr_ols.png" alt="OLS 회귀분석 결과" style="max-width:min(100%,1026px)" loading="lazy"><figcaption>OLS 회귀분석 결과</figcaption></figure></div><div><div class="stack"><div class="txt card"><p>회귀식</p><p>학점 = 1.101 + 0.174×공부시간 + 0.144×자기개발시간 + 0.083×알바시간 + 0.088×여가시간 + 0.054×이수학점</p></div><div class="txt res">설명력은 0.62이며 모든 변수는 유의수준 0.05에서 유의하다</div></div></div></div></section><section class="sec"><h2 class="label"><b>4.</b>오차항의 가정 사항 확인</h2><div class="row"><div><figure class="pic"><img src="images/gr_resid.png" alt="잔차 vs 적합값" style="max-width:min(100%,933px)" loading="lazy"><figcaption>잔차 vs 적합값</figcaption></figure></div><div><div class="stack"><div class="txt card"><ul><li><b>정규성</b>: Omnibus p=0.818, Jarque-Bera p=0.759로 잔차가 정규분포와 크게 어긋나지 않음</li><li><b>독립성</b>: Durbin-Watson 2.174로 2 근처라 문제없음</li><li><b>등분산성</b>: Breusch-Pagan p=0.597로 이분산의 증거 없음</li><li><b>선형성</b>: 잔차 그림에서 곡선 패턴 없음</li></ul></div><div class="txt res">결과: 잔차 분석을 통해 오차항의 정규성, 독립성, 등분산성, 선형성을 확인했으며, 가정을 위배하는 뚜렷한 증거는 없었다.</div></div></div></div></section><section class="sec"><h2 class="label"><b>5.</b>github 주소</h2><p class="center"><a class="link" href="https://github.com/rlaehgus0791-bit/portfolio" target="_blank" rel="noopener">github.com/rlaehgus0791-bit/portfolio</a></p></section>
+<a class="back" href="index.html">← 메인으로</a>
+</div>
+</body>
+</html>
